@@ -1,0 +1,56 @@
+.login {
+  width: 400px;
+  margin: 100px auto;
+  border: 5px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 5px;
+}
+
+button {
+  padding: 10px 30px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error {
+  color: red;
+  margin-top: 5px;
+}
+#submit-btn{
+    color:rgb(11, 2, 20);
+    border-radius: 5px;
+    margin-top: 15px;
+      padding: 10px 30px;
+  cursor: pointer;
+  text-align: center;
+
+
+}
+fieldset{
+    border-radius: 5%;  
+    padding: 40px;
+}
+h1{
+    text-align: center;
+  
+      margin-bottom: 20px;
+}

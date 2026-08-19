@@ -1,0 +1,40 @@
+<div class="producrs-view">
+    <h1>Products</h1>
+    <div id="log-out">
+         <button routerLink="/add-product">Add Product</button>
+    <button  (click)="logout()">Logout</button>
+    
+    </div>
+    <div>
+    <!-- <button routerLink="/add-product">Add Product</button></div> -->
+    <div><button (click)="Products()">{{ showProducts ? 'Hide Products' : 'Show Products' }}</button></div>
+    <br><br>
+    <div *ngIf="loading" class="loading">
+        Loading products...
+    </div>
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+    <div *ngIf="showProducts">
+        <div *ngIf="!loading && product.length === 0 && !errorMessage">
+            No products available.
+        </div>
+        <div class="product-layout"><div class="product-box" *ngFor="let product of product" [ngClass]="{'high-price': product.price > 100,'low-price': product.price <= 100}">
+                <img [src]="product.image" [alt]="product.title">
+                <h3>
+                    {{ product.title }}
+                </h3>
+                <p>
+                    <strong>Price:</strong>
+                    ${{ product.price }}
+                </p>
+                <p>
+                    <strong>Category:</strong>
+                    {{ product.category }}
+                </p>
+                <p>
+                    <strong>Rating:</strong>
+                    {{ product.rating?.rate }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

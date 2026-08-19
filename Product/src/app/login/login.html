@@ -1,0 +1,33 @@
+<div class="login">
+
+    <h1>User Login</h1>
+
+    <form [formGroup]="userLoginForm" (ngSubmit)="onSubmit()">
+        <fieldset>
+        <div class="form-input">
+            <label>Username</label>
+            <input type="text" formControlName="username">
+            <div class="error" *ngIf="userLoginForm.get('username')?.touched && userLoginForm.get('username')?.invalid">
+                Username is required.
+            </div>
+        </div>
+        <div class="form-input">
+            <label>Password</label>
+            <input type="password" formControlName="password">
+            <div class="error" *ngIf="userLoginForm.get('password')?.touched && userLoginForm.get('password')?.invalid">
+                <span *ngIf="userLoginForm.get('password')?.errors?.['required']">
+                    Password is required.
+                </span>
+                <span *ngIf="userLoginForm.get('password')?.errors?.['minlength']">
+                    Password must contain at least 4 characters.
+                </span>
+            </div>
+        </div>
+        <button type="submit" [disabled]="userLoginForm.invalid" id="submit-btn">Login</button>
+        </fieldset>
+    </form>
+    <div class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </div>
+
+</div>

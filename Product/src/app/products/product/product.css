@@ -1,0 +1,62 @@
+.producrs-view {
+  padding: 30px;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.loading {
+  margin: 20px 0;
+  font-size: 18px;
+}
+
+.error {
+  margin: 20px 0;
+  color: red;
+  font-weight: bold;
+}
+
+.product-layout {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product-box {
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.product-box img {
+  width: 150px;
+  height: 180px;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+
+.product-box h3 {
+  font-size: 16px;
+}
+
+.high-price {
+  border: 3px solid red;
+  background-color: #fff0f0;
+}
+
+.low-price {
+  border: 3px solid green;
+  background-color: #f0fff0;
+}
+#log-out{
+   margin-left: 90%;
+  display: flex;
+ gap:10px;
+}
