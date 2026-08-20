@@ -7,27 +7,24 @@ import { Observable, map } from 'rxjs';
 export class ProductService {
   private http = inject(HttpClient);
   private apiUrl = 'https://fakestoreapi.com/products';
-  getProducts(): Observable<any[]> {
-    return this.http.get<any[]>(this.apiUrl).pipe(
-      map(post => {
-        return post.map(post => {
-          return {
-            id: post.id,
-            title: post.title,
-            price: post.id * 10,
-            category: 'General',
-            image: post.image,
-            rating: {
-              rate: (post.id % 5) + 1
-            }
-          };
-
-        });
-
-      })
-
-    );
-  }
+ getProducts(): Observable<any[]> {
+  return this.http.get<any[]>(this.apiUrl).pipe(
+    map(products => {
+      return products.map(product => {
+        return {
+          id: product.id,
+          title: product.title,
+          price: product.id * 10,
+          category: 'General',
+          image: product.image,
+          rating: {
+            rate: (product.id % 5) + 1
+          }
+        };
+      });
+    })
+  );
+}
   addProduct(product: any): Observable<any> {
     return this.http.post<any>(
       this.apiUrl,
